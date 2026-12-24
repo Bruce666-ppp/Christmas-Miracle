@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>@title</title>
+    <meta name="description" content="@desc" />
+    <meta name="theme-color" content="#061B16" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="@url" />
+    <meta property="og:title" content="@share" />
+    <meta property="og:description" content="@desc" />
+    <meta property="og:image" content="@urlcover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@share" />
+    <meta name="twitter:description" content="@desc" />
+    <meta name="twitter:image" content="@urlcover.jpg" />
+    <link rel="icon" href="./star.svg" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <canvas id="forest"></canvas>
+    <div id="stage"></div>
+    <canvas id="snow"></canvas>
+    <main>
+      <header>
+        <div class="ornament">✦</div>
+        <h1>A Little Christmas Miracle</h1>
+        <p>有一份圣诞礼物，正在等你打开。</p>
+      </header>
+      <button id="gift" aria-label="打开礼盒">
+        <img src="./box.svg" alt="" /><img src="./lid.svg" alt="" /><img
+          src="./bow.svg"
+          alt=""
+        />
+      </button>
+      <footer>
+        <button id="open">打开圣诞礼物</button
+        ><small>开启声音，感受这一刻的圣诞魔法。</small>
+      </footer>
+    </main>
+    <section aria-live="polite"></section>
+    <nav>
+      <button id="music" aria-label="音乐" aria-pressed="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M9 17V5l11-2v12M9 9l11-2" />
+          <ellipse cx="6" cy="17.5" rx="3" ry="2.5" />
+          <ellipse cx="17" cy="15.5" rx="3" ry="2.5" />
+          <path id="off" d="M3 3l18 18" />
+        </svg>
+      </button>
+      <button id="replay" aria-label="重新播放" hidden>
+        <svg viewBox="0 0 24 24">
+          <path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 1 7" />
+        </svg>
+      </button>
+      <button id="share" aria-label="分享祝福">
+        <svg viewBox="0 0 24 24">
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <path d="M9 10.5l6-4M9 13.5l6 4" />
+        </svg>
+      </button>
+    </nav>
+    <output></output>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

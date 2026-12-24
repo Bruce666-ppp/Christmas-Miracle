@@ -1,0 +1,38 @@
+export const cfg = {
+  title: "Merry Christmas | 一份圣诞礼物",
+  share: "送你一份圣诞礼物",
+  description: "点亮一棵圣诞树，收下一份冬日的温暖与祝福。",
+  url: "https://bruce666-ppp.github.io/Christmas-Miracle/",
+  heading: "Merry Christmas",
+  lines: [
+    "愿所有美好如期而至，",
+    "愿你始终拥有热爱与期待，",
+    "愿未来的每一天，",
+    "都有值得奔赴的光。",
+    "圣诞快乐，万事胜意。",
+  ],
+  colors: {
+    night: "#061B16",
+    pine: "#14513D",
+    red: "#9D2635",
+    gold: "#E8C681",
+    snow: "#F8F4E9",
+  },
+  time: {
+    lid: 0.55,
+    fade: 1.65,
+    tree: 1.8,
+    lights: 3,
+    endLights: 6.6,
+    star: 8,
+    chorus: 8.38,
+    wishes: 8.8,
+    lineGap: 1.15,
+    reveal: 1.35,
+  },
+  speed: 0.095,
+  snow: 185,
+  particles: 78,
+  volume: 0.3,
+  musicPath: "", // Optional locally hosted chorus loop, relative to base
+};

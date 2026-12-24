@@ -1,0 +1,281 @@
+@import "@fontsource/great-vibes/latin-400.css";
+@import "./wish.css";
+* {
+  box-sizing: border-box;
+}
+body {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  background: #061b16;
+  color: var(--snow);
+  font-family: Wish, "Songti SC", SimSun, serif;
+  overflow: hidden;
+  text-align: center;
+  user-select: none;
+  touch-action: none;
+}
+canvas,
+#stage,
+main {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#snow,
+section {
+  pointer-events: none;
+}
+button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+header,
+footer,
+section,
+#gift {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+}
+header {
+  top: 18%;
+}
+h1,
+h2 {
+  margin: 0;
+  font:
+    400 min(8vw, 10vh)/1.27 "Great Vibes",
+    cursive;
+  color: #ffe3a2;
+  background: linear-gradient(#fff9da 15%, #ffdfa0 49%, #dfa95d 85%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 14px #ffba4c42);
+}
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: #ffe3a2;
+  font-size: min(3vh, 26px);
+  margin-bottom: 1vh;
+  text-shadow: 0 0 15px #ffc563;
+}
+.ornament:before,
+.ornament:after {
+  content: "";
+  width: 7em;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e8c681);
+}
+.ornament:after {
+  transform: rotate(180deg);
+}
+p {
+  font-size: clamp(14px, 2.2vh, 24px);
+  letter-spacing: 0.16em;
+  margin: 0.6em 0 0;
+  text-shadow: 0 1px 6px black;
+}
+#gift {
+  width: min(42vh, 62vw);
+  aspect-ratio: 1;
+  top: 52%;
+  filter: drop-shadow(0 8px 16px #28070173);
+}
+#gift img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
+}
+footer {
+  top: 82%;
+}
+#open {
+  background: linear-gradient(
+    107deg,
+    #d5a455,
+    #ffe4a4 36%,
+    #ffebb7 54%,
+    #d6a356
+  );
+  color: #44240c;
+  padding: 0 2em;
+  height: clamp(44px, 6.6vh, 64px);
+  border-radius: 50px;
+  font-size: clamp(16px, 2.2vh, 22px);
+  letter-spacing: 0.16em;
+  box-shadow:
+    0 0 0 3px #261808,
+    0 0 0 4px #e9c781aa,
+    0 4px 34px #ffc25150;
+  transition: 0.35s;
+}
+#open:before,
+#open:after {
+  content: "✦";
+  margin: 0 0.86em;
+  color: #90541e;
+  font-size: 0.75em;
+}
+#open:hover,
+nav button:hover {
+  filter: brightness(1.14);
+  transform: scale(1.04);
+}
+small {
+  display: block;
+  margin-top: 2.7vh;
+  font-size: clamp(12px, 1.6vh, 16px);
+  letter-spacing: 0.13em;
+  color: #eee5d3c9;
+}
+nav {
+  position: absolute;
+  right: max(18px, 3vw);
+  top: calc(env(safe-area-inset-top) + 3vh);
+  display: flex;
+  gap: 10px;
+}
+nav button {
+  background: #03181566;
+  border: 1px solid #e8c68166;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  color: #f6d698;
+}
+svg {
+  width: 52%;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[aria-pressed="true"] #off {
+  display: none;
+}
+section {
+  left: 73%;
+  width: 51%;
+  top: 49%;
+  text-shadow: 0 2px 9px #041513;
+}
+h2 {
+  text-shadow: none;
+  font-size: min(6.6vw, 12vh);
+}
+section p {
+  margin: 0;
+  line-height: 2.1;
+  font-size: min(2vw, 3.3vh);
+}
+section p:last-child {
+  color: #ffe2a2;
+  margin-top: 0.7em;
+}
+output {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  background: #071e1ef0;
+  border-radius: 22px;
+  width: max-content;
+  max-width: 92%;
+  padding: 10px 18px;
+  user-select: text;
+}
+output:empty {
+  display: none;
+}
+@media (max-aspect-ratio: 1/1) {
+  nav {
+    top: calc(env(safe-area-inset-top) + 12px);
+    right: 14px;
+    gap: 7px;
+  }
+  nav button {
+    width: 36px;
+    height: 36px;
+  }
+  header {
+    top: 22%;
+  }
+  h1 {
+    font-size: 9vw;
+  }
+  p {
+    font-size: min(4vw, 2.4vh);
+    letter-spacing: 0.1em;
+  }
+  #gift {
+    width: min(38vh, 68vw);
+    top: 51%;
+  }
+  footer {
+    top: 79%;
+  }
+  section {
+    left: 50%;
+    top: 77%;
+    width: 100%;
+  }
+  h2 {
+    font-size: min(12.6vw, 7vh);
+  }
+  section p {
+    font-size: min(4.35vw, 2.32vh);
+    line-height: 1.93;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  nav {
+    top: 8px;
+    right: 8px;
+    gap: 5px;
+  }
+  nav button {
+    width: 32px;
+    height: 32px;
+  }
+  #open {
+    height: 34px;
+    font-size: 13px;
+  }
+  small {
+    font-size: 11px;
+  }
+  footer {
+    top: 86%;
+  }
+  header {
+    top: 17%;
+  }
+  .ornament {
+    display: none;
+  }
+  p {
+    margin: 0;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none !important;
+  }
+}
